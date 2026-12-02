@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>근조화환 발주서 · 일산쉴낙원</title>
 <style>
   :root {
@@ -34,11 +34,9 @@
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    width: 100%;
-    overflow-x: hidden;
-    position: relative;
-    overscroll-behavior-y: none;
+  html {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
   body {
     margin: 0;
@@ -46,6 +44,8 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
+    width: 100%;
+    min-height: 100vh;
     padding-bottom: calc(96px + env(safe-area-inset-bottom));
   }
   .wrap {
@@ -53,7 +53,6 @@
     width: 100%;
     margin: 0 auto;
     padding: 16px 16px 24px;
-    overflow-x: hidden;
   }
   .header {
     background: var(--surface);
@@ -102,7 +101,6 @@
     padding: 18px;
     box-shadow: var(--shadow);
     width: 100%;
-    overflow: hidden;
   }
   .card-title {
     margin: 0 0 14px;
@@ -214,7 +212,7 @@
     font-size: 13px;
   }
 
-  /* Locked Page + Isolated Horizontal Scroll */
+  /* Product Horizontal Carousel with Full Vertical Scroll Freedom */
   .scroll-header {
     display: flex;
     align-items: center;
@@ -250,11 +248,9 @@
     display: flex;
     gap: 12px;
     overflow-x: auto;
-    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
-    touch-action: pan-x;
     padding: 4px 2px 14px 2px;
     margin: 0;
     width: 100%;
