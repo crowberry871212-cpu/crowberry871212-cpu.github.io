@@ -181,12 +181,37 @@
     font-weight: 500;
     font-family: inherit;
     cursor: pointer;
+    transition: all 0.15s;
   }
   .chip.active {
     background: var(--accent);
     color: #fff;
     border-color: var(--accent);
     font-weight: 700;
+  }
+
+  /* Room Grid: Row 1 = 2 VIP half-width, Row 2 = 4 rooms quarter-width */
+  .room-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+    width: 100%;
+  }
+  .room-grid .chip {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    padding: 10px 4px;
+    font-size: 13.5px;
+  }
+  .room-grid .chip-half {
+    grid-column: span 2;
+    font-weight: 600;
+  }
+  .room-grid .chip-quarter {
+    grid-column: span 1;
+    font-size: 13px;
   }
 
   /* Locked Page + Isolated Horizontal Scroll */
@@ -490,13 +515,13 @@
         <div class="field-row">
           <div class="field">
             <label>빈소 (호실 선택)<span class="req">*</span></label>
-            <div class="chips" id="roomChips">
-              <button type="button" class="chip" data-val="VIP1호실">VIP1호실</button>
-              <button type="button" class="chip" data-val="VIP2호실">VIP2호실</button>
-              <button type="button" class="chip" data-val="특3호실">특3호실</button>
-              <button type="button" class="chip" data-val="특5호실">특5호실</button>
-              <button type="button" class="chip" data-val="6호실">6호실</button>
-              <button type="button" class="chip" data-val="7호실">7호실</button>
+            <div class="room-grid" id="roomChips">
+              <button type="button" class="chip chip-half" data-val="VIP-1호실">VIP-1호실</button>
+              <button type="button" class="chip chip-half" data-val="VIP-2호실">VIP-2호실</button>
+              <button type="button" class="chip chip-quarter" data-val="특3호실">특3호실</button>
+              <button type="button" class="chip chip-quarter" data-val="특5호실">특5호실</button>
+              <button type="button" class="chip chip-quarter" data-val="6호실">6호실</button>
+              <button type="button" class="chip chip-quarter" data-val="7호실">7호실</button>
             </div>
           </div>
         </div>
