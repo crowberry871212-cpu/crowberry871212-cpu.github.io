@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>근조화환 발주서 · 일산쉴낙원</title>
 <style>
   :root {
@@ -34,6 +34,12 @@
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%;
+    overflow-x: hidden;
+    position: relative;
+    overscroll-behavior-y: none;
+  }
   body {
     margin: 0;
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -44,8 +50,10 @@
   }
   .wrap {
     max-width: 960px;
+    width: 100%;
     margin: 0 auto;
     padding: 16px 16px 24px;
+    overflow-x: hidden;
   }
   .header {
     background: var(--surface);
@@ -78,6 +86,7 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: 14px;
+    width: 100%;
   }
   @media (min-width: 780px) {
     .grid-main {
@@ -92,6 +101,8 @@
     border-radius: var(--radius);
     padding: 18px;
     box-shadow: var(--shadow);
+    width: 100%;
+    overflow: hidden;
   }
   .card-title {
     margin: 0 0 14px;
@@ -178,30 +189,50 @@
     font-weight: 700;
   }
 
-  /* Horizontal Product Scroll Layout */
+  /* Locked Page + Isolated Horizontal Scroll */
   .scroll-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 8px;
-    font-size: 12.5px;
+    margin-bottom: 10px;
+    font-size: 13px;
     color: var(--text-sub);
   }
-  .scroll-arrow-hint {
-    display: inline-flex;
+  .scroll-nav-btns {
+    display: flex;
+    gap: 6px;
+  }
+  .btn-scroll-nav {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
     align-items: center;
-    gap: 4px;
-    font-weight: 600;
-    color: var(--accent);
+    justify-content: center;
+    font-weight: 700;
+  }
+  .btn-scroll-nav:active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
   }
   .products-scroll-container {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
-    padding: 6px 4px 14px 4px;
-    margin: 0 -4px;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x;
+    padding: 4px 2px 14px 2px;
+    margin: 0;
+    width: 100%;
   }
   .products-scroll-container::-webkit-scrollbar {
     height: 6px;
@@ -225,14 +256,15 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    transition: all 0.2s ease;
+    transition: border-color 0.15s, background 0.15s;
     position: relative;
     user-select: none;
+    -webkit-user-select: none;
   }
   @media (max-width: 480px) {
     .prod-card {
       flex: 0 0 76%;
-      max-width: 280px;
+      max-width: 270px;
     }
   }
   .prod-card.selected {
@@ -266,6 +298,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    pointer-events: none;
   }
   .prod-img-box img {
     width: 100%;
@@ -273,6 +306,7 @@
     object-fit: contain;
     display: block;
     background: #ffffff;
+    pointer-events: none;
   }
   .prod-info {
     display: flex;
@@ -532,11 +566,14 @@
       <div class="card span-2">
         <div class="card-title">
           <span>화환 품목 선택<span class="req">*</span></span>
-          <span class="sub">사진을 옆으로 넘겨보며 원하시는 화환을 터치하세요</span>
+          <span class="sub">화환 사진을 터치하시면 선택됩니다</span>
         </div>
         <div class="scroll-header">
-          <span>총 4종류 화환</span>
-          <span class="scroll-arrow-hint">좌우로 넘겨보기 ➔</span>
+          <span>총 4종류 화환 (좌우 스크롤)</span>
+          <div class="scroll-nav-btns">
+            <button type="button" class="btn-scroll-nav" id="btnPrev" title="이전">◀</button>
+            <button type="button" class="btn-scroll-nav" id="btnNext" title="다음">▶</button>
+          </div>
         </div>
         <div class="products-scroll-container" id="productList">
           <div class="prod-card selected" data-name="3단 근조화환 (기본형)" data-price="100000">
@@ -689,6 +726,14 @@
       document.getElementById('selectedLabel').textContent = selectedProd.name;
       document.getElementById('selectedPrice').textContent = selectedProd.price.toLocaleString() + '원';
     });
+  });
+
+  const pList = document.getElementById('productList');
+  document.getElementById('btnPrev').addEventListener('click', () => {
+    pList.scrollBy({ left: -240, behavior: 'smooth' });
+  });
+  document.getElementById('btnNext').addEventListener('click', () => {
+    pList.scrollBy({ left: 240, behavior: 'smooth' });
   });
 
   function showToast(msg) {
