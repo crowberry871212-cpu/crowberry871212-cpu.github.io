@@ -886,5 +886,38 @@
     window.scrollTo(0, 0);
   });
 </script>
+<script>
+  /* 간편 카운터: 화면에는 아무것도 표시하지 않고 조용히 접속 수만 집계합니다.
+     차단된 환경/API 장애 시에도 발주서 기능에는 전혀 영향이 없도록 완전 무음 처리. */
+  (function () {
+    try {
+      var NS = 'ilsan-shillakwon-wreath-20261202-qrk7';
+      var API = 'https://abacus.jasoncameron.dev/hit/' + NS + '/';
+      var FLAG = 'w_counted';
+      var kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+      var day = 'd_' + kst.getUTCFullYear()
+        + ('0' + (kst.getUTCMonth() + 1)).slice(-2)
+        + ('0' + kst.getUTCDate()).slice(-2);
+      var bump = function (key) {
+        try {
+          fetch(API + key, {
+            method: 'GET',
+            mode: 'cors',
+            cache: 'no-store',
+            keepalive: true,
+            credentials: 'omit'
+          }).catch(function () {});
+        } catch (e) {}
+      };
+      var already = null;
+      try { already = sessionStorage.getItem(FLAG); } catch (e) {}
+      if (!already) {
+        bump('total');
+        bump(day);
+        try { sessionStorage.setItem(FLAG, '1'); } catch (e) {}
+      }
+    } catch (e) {}
+  })();
+</script>
 </body>
 </html>
